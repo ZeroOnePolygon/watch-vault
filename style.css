@@ -1,0 +1,201 @@
+:root {
+    --gold-light: #fcf6ba;
+    --gold-dark: #bf953f;
+    --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 50%, #aa771c 100%);
+    --bg-dark: #070b14;
+    --glass-bg: rgba(255, 255, 255, 0.02);
+    --glass-border: rgba(255, 255, 255, 0.07);
+    --accent-red: #ff4d4d;
+    --accent-green: #00ff88;
+    --accent-orange: #ffa500;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: radial-gradient(circle at top right, #1e293b 0%, #070b14 100%);
+    color: #f1f5f9;
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 45px;
+    border-radius: 32px;
+    box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.7);
+}
+
+/* หัวข้อใหญ่พร้อม Animation */
+h1 {
+    font-family: 'Montserrat', sans-serif;
+    text-align: center;
+    text-transform: uppercase;
+    font-weight: 900;
+    letter-spacing: 8px;
+    font-size: 3.5rem;
+    background: linear-gradient(to bottom, #fcf6ba 0%, #bf953f 25%, #fcf6ba 50%, #aa771c 75%, #fcf6ba 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(191, 149, 63, 0.4));
+    background-size: 200% auto;
+    animation: goldShine 5s linear infinite;
+    margin-bottom: 10px;
+}
+
+@keyframes goldShine { to { background-position: 200% center; } }
+
+.subtitle {
+    text-align: center;
+    color: #cbd5e1;
+    margin-bottom: 50px;
+    letter-spacing: 2px;
+}
+
+/* ส่วนแนะนำ */
+.recommendation-container {
+    margin-bottom: 30px;
+    padding: 25px;
+    background: linear-gradient(135deg, rgba(191, 149, 63, 0.1) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border-radius: 20px;
+    border: 1px solid var(--gold-dark);
+}
+
+.recommend-card { display: flex; justify-content: space-between; align-items: center; }
+
+.view-btn {
+    padding: 12px 25px;
+    background: var(--gold-gradient);
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* ตัวกรอง */
+.filters { display: flex; gap: 12px; margin-bottom: 35px; justify-content: center; flex-wrap: wrap; }
+
+#searchInput, #materialFilter, #priceFilter, #viewMode {
+    padding: 14px 22px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff !important;
+}
+
+select option { background-color: #0f172a; color: #fff; }
+
+.reset-button {
+    padding: 10px 24px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 77, 77, 0.3);
+    color: var(--accent-red) !important;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* ตารางและ Sticky Header */
+.table-wrapper { overflow-x: auto; border-radius: 20px; max-height: 70vh; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0 10px; }
+
+th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 18px 25px;
+    text-align: left;
+    background-color: #0f172a;
+    border-bottom: 2px solid var(--gold-dark);
+    color: #fff !important;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+/* 🛡️ สไตล์พิเศษสำหรับโหมด Durability */
+#watchTable.durability-mode thead th {
+    background-color: #064e3b;
+    border-bottom: 2px solid var(--accent-green);
+    color: var(--accent-green) !important;
+}
+
+#watchTable.durability-mode tbody tr:hover td { background: rgba(0, 255, 136, 0.08); }
+
+td { padding: 22px 25px; background: rgba(255, 255, 255, 0.015); transition: 0.3s; }
+td:first-child { border-radius: 18px 0 0 18px; }
+td:last-child { border-radius: 0 18px 18px 0; }
+
+.brand-badge { background: var(--gold-gradient); color: #000; padding: 5px 14px; border-radius: 8px; font-weight: 800; }
+.price { color: var(--gold-light) !important; font-weight: 700; font-size: 1.2rem; }
+
+.price-badge { padding: 6px 14px; border-radius: 10px; font-size: 0.7rem; font-weight: 700; }
+.badge-low { background: rgba(0, 255, 136, 0.1); color: var(--accent-green); border: 1px solid var(--accent-green); }
+.badge-mid { background: rgba(255, 165, 0, 0.1); color: var(--accent-orange); border: 1px solid var(--accent-orange); }
+.badge-high { background: rgba(255, 77, 77, 0.1); color: var(--accent-red); border: 1px solid var(--accent-red); }
+
+/* --- ส่วนเดิมคงไว้ แต่เพิ่มส่วน Modal ด้านล่างนี้ --- */
+
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%);
+    margin: 10% auto;
+    padding: 30px;
+    border: 1px solid var(--accent-green);
+    border-radius: 24px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 0 50px rgba(0, 255, 136, 0.2);
+    animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px; top: 15px;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.modal-header h2 {
+    color: var(--accent-green);
+    margin-top: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.durability-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.durability-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 255, 136, 0.1);
+}
+
+.durability-item label { display: block; font-size: 0.75rem; color: #94a3b8; margin-bottom: 5px; }
+.durability-item span { font-weight: 700; color: #fff; font-size: 1rem; }

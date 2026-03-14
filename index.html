@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Watch Explorer | Cloud Computing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>The Watch Vault</h1>
+    <div class="subtitle">Cloud Computing Final Project &bull; High-End Timepieces Comparison</div>
+
+    <div id="recommendationSection" class="recommendation-container" style="display: none;">
+        <h3><i class="fa-solid fa-wand-magic-sparkles"></i> Gemini's Smart Choice</h3>
+        <div id="recommendedWatch" class="recommend-card"></div>
+    </div>
+
+    <div class="filters">
+        <div class="search-group">
+            <input type="text" id="searchInput" placeholder="ค้นหาแบรนด์ หรือรุ่น...">
+            <button id="resetBtn" class="reset-button"><i class="fa-solid fa-rotate-right"></i> ล้างค่า</button>
+        </div>
+        
+        <select id="materialFilter">
+            <option value="">วัสดุทั้งหมด (Materials)</option>
+            <option value="Steel">Steel</option>
+            <option value="Gold">Gold</option>
+            <option value="Titanium">Titanium</option>
+            <option value="Platinum">Platinum</option>
+        </select>
+
+        <select id="priceFilter">
+            <option value="all">ทุกช่วงราคา (Prices)</option>
+            <option value="low">ราคาปกติ (ต่ำกว่า 50k)</option>
+            <option value="mid">ราคากลาง (50k - 200k)</option>
+            <option value="high">ราคาสูง (200k+)</option>
+        </select>
+        
+        <div class="hint-text">
+            <i class="fa-solid fa-circle-info"></i> คลิกที่แถวเพื่อดูผลการทดสอบความทนทาน
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table id="watchTable">
+            <thead id="tableHeader">
+                <tr>
+                    <th>Brand</th>
+                    <th>Shape</th>
+                    <th>Material</th>
+                    <th>Price Level</th>
+                    <th>Condition</th>
+                    <th>Price (THB)</th>
+                </tr>
+            </thead>
+            <tbody id="watchData">
+                <tr>
+                    <td colspan="6">
+                        <div class="loader">กำลังเชื่อมต่อ Cloud Database...</div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="watchModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div id="modalBody">
+            </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
